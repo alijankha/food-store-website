@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base target="_self" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkwell Publishing - Your Story, Our Passion</title>
+    <meta
+      name="description"
+      content="Professional book publishing services for authors worldwide. From manuscript to bookstore, we bring stories to life."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2C3E50",
+              secondary: "#3498DB",
+              accent: "#E74C3C",
+              gold: "#F1C40F",
+              light: "#ECF0F1",
+              dark: "#1A252F",
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ['"Lato"', "sans-serif"],
+              mono: ['"Source Code Pro"', "monospace"],
+            },
+            animation: {
+              "fade-in": "fadeIn 0.5s ease-in",
+              "slide-up": "slideUp 0.3s ease-out",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;500;600;700&family=Source+Code+Pro:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Lato", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+      }
+      .hero-gradient {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      }
+      .book-card:hover {
+        transform: translateY(-10px) rotate(2deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+      .author-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .process-step:hover .step-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+      .typewriter {
+        overflow: hidden;
+        border-right: 0.15em solid #3498db;
+        white-space: nowrap;
+        animation: typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #3498db;
+        }
+      }
+      .book-spine {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 20px;
+        background: linear-gradient(to right, #2c3e50, #1a252f);
+        border-radius: 4px 0 0 4px;
+      }
+    </style>
+  </head>
+  <body class="bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-4">
+          <!-- Logo -->
+          <div class="flex items-center space-x-3">
+            <div class="relative">
+              <div
+                class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-feather-alt text-white text-2xl"></i>
+              </div>
+              <div class="book-spine"></div>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold font-serif text-primary">
+                Inkwell<span class="text-secondary">Publishing</span>
+              </h1>
+              <p class="text-xs text-gray-500">
+                Bringing Stories to Life Since 1995
+              </p>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Home</a
+            >
+            <a
+              href="#services"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Services</a
+            >
+            <a
+              href="#authors"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Authors</a
+            >
+            <a
+              href="#books"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Books</a
+            >
+            <a
+              href="#process"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Process</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-dark hover:text-secondary font-medium transition-colors duration-300"
+              >Contact</a
+            >
+          </nav>
+
+          <!-- CTA & Mobile Menu -->
+          <div class="flex items-center space-x-4">
+            <button
+              id="submitManuscriptBtn"
+              class="hidden md:block bg-accent text-white px-6 py-2 rounded-full font-medium hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105"
+            >
+              Submit Manuscript
+            </button>
+            <button id="mobileMenuBtn" class="lg:hidden text-2xl text-dark">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="lg:hidden hidden py-4 border-t">
+          <div class="flex flex-col space-y-4">
+            <a
+              href="#home"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Home</a
+            >
+            <a
+              href="#services"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Services</a
+            >
+            <a
+              href="#authors"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Authors</a
+            >
+            <a
+              href="#books"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Books</a
+            >
+            <a
+              href="#process"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Process</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-dark hover:text-secondary font-medium py-2"
+              >Contact</a
+            >
+            <button
+              class="bg-accent text-white px-6 py-2 rounded-full font-medium hover:bg-opacity-90 transition-colors duration-300 mt-4"
+            >
+              Submit Manuscript
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-16 md:py-24">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col lg:flex-row items-center">
+          <div class="lg:w-1/2 mb-12 lg:mb-0">
+            <div class="mb-6">
+              <span
+                class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-full text-sm font-medium"
+                >Trusted by 5,000+ Authors</span
+              >
+            </div>
+            <h2
+              class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+            >
+              Your Story <br />
+              <span class="text-gold">Deserves to be Told</span>
+            </h2>
+            <p class="text-xl mb-8 opacity-90 max-w-2xl">
+              From manuscript to masterpiece, we provide comprehensive
+              publishing services that transform your words into beautifully
+              published books.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
+            >
+              <button
+                class="bg-white text-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105"
+              >
+                Start Publishing Journey
+              </button>
+              <button
+                class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-white hover:text-primary transition-all duration-300"
+              >
+                View Our Books
+              </button>
+            </div>
+            <div class="mt-12 grid grid-cols-3 gap-8">
+              <div class="text-center">
+                <div class="text-3xl font-bold mb-2">25+</div>
+                <div class="text-sm opacity-80">Years Experience</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold mb-2">5,000+</div>
+                <div class="text-sm opacity-80">Books Published</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold mb-2">50+</div>
+                <div class="text-sm opacity-80">Awards Won</div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-1/2 flex justify-center">
+            <div class="relative">
+              <div class="relative z-10">
+                <img
+                  src="https://picsum.photos/500/400?random=1"
+                  alt="Beautiful book collection"
+                  class="rounded-2xl shadow-2xl"
+                  loading="lazy"
+                />
+              </div>
+              <div
+                class="absolute -bottom-6 -right-6 bg-white text-dark p-6 rounded-2xl shadow-xl z-20"
+              >
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">"</div>
+                  <p class="text-gray-600 italic mb-4">
+                    "Inkwell transformed my manuscript into a beautiful book
+                    that exceeded all expectations."
+                  </p>
+                  <div class="font-bold">
+                    - Sarah Johnson, Bestselling Author
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute -top-6 -left-6 w-32 h-40 bg-secondary rounded-lg transform -rotate-12 shadow-xl flex items-center justify-center"
+              >
+                <i class="fas fa-award text-white text-4xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Comprehensive Publishing Services
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            We offer end-to-end publishing solutions to bring your literary
+            vision to life.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Service 1 -->
+          <div
+            class="service-card bg-light rounded-2xl p-8 hover:shadow-xl transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-edit text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Editing & Proofreading</h3>
+            <p class="text-gray-600 mb-6">
+              Professional editing services including developmental editing,
+              copy editing, and proofreading.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Line Editing</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Copy Editing</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Proofreading</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 2 -->
+          <div
+            class="service-card bg-light rounded-2xl p-8 hover:shadow-xl transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-secondary bg-opacity-10 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-paint-brush text-secondary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Book Design</h3>
+            <p class="text-gray-600 mb-6">
+              Custom cover design and interior layout that captures the essence
+              of your story.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Cover Design</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Interior Layout</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Typography</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 3 -->
+          <div
+            class="service-card bg-light rounded-2xl p-8 hover:shadow-xl transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-accent bg-opacity-10 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-print text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Printing & Production</h3>
+            <p class="text-gray-600 mb-6">
+              High-quality printing with various paper options and binding
+              styles to suit your needs.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Print-on-Demand</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Offset Printing</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>E-book Conversion</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 4 -->
+          <div
+            class="service-card bg-light rounded-2xl p-8 hover:shadow-xl transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-gold bg-opacity-10 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-chart-line text-gold text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Marketing & Distribution</h3>
+            <p class="text-gray-600 mb-6">
+              Comprehensive marketing strategies and global distribution to
+              reach your audience.
+            </p>
+            <ul class="space-y-2">
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Social Media Marketing</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Book Launch Events</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-secondary mr-2"></i>
+                <span>Global Distribution</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Authors -->
+    <section id="authors" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Our Featured Authors
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Meet some of the talented authors who have published with Inkwell
+            Publishing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Author 1 -->
+          <div
+            class="author-card bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-300"
+          >
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://picsum.photos/80/80?random=2"
+                  alt="Author James Wilson"
+                  class="w-20 h-20 rounded-full object-cover mr-4"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">James Wilson</h3>
+                  <p class="text-gray-600">Fiction Writer</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Bestselling author of "The Midnight Garden" and "Echoes of
+                Yesterday".
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">5 Books Published</span>
+                <span class="text-sm font-bold text-primary"
+                  >NY Times Bestseller</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Author 2 -->
+          <div
+            class="author-card bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-300"
+          >
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://picsum.photos/80/80?random=3"
+                  alt="Author Maria Rodriguez"
+                  class="w-20 h-20 rounded-full object-cover mr-4"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Maria Rodriguez</h3>
+                  <p class="text-gray-600">Children's Author</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Award-winning children's book author with 12 published titles.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">12 Books Published</span>
+                <span class="text-sm font-bold text-primary"
+                  >Caldecott Winner</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Author 3 -->
+          <div
+            class="author-card bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-300"
+          >
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://picsum.photos/80/80?random=4"
+                  alt="Author Dr. Robert Chen"
+                  class="w-20 h-20 rounded-full object-cover mr-4"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Dr. Robert Chen</h3>
+                  <p class="text-gray-600">Non-Fiction Expert</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Renowned historian and author of critically acclaimed historical
+                works.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">8 Books Published</span>
+                <span class="text-sm font-bold text-primary"
+                  >Pulitzer Finalist</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Author 4 -->
+          <div
+            class="author-card bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-300"
+          >
+            <div class="p-6">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://picsum.photos/80/80?random=5"
+                  alt="Author Emily Parker"
+                  class="w-20 h-20 rounded-full object-cover mr-4"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-xl font-bold">Emily Parker</h3>
+                  <p class="text-gray-600">Poetry & Literature</p>
+                  <div class="flex text-yellow-400 mt-1">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Contemporary poet with three published collections and numerous
+                awards.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">3 Books Published</span>
+                <span class="text-sm font-bold text-primary"
+                  >Poetry Award Winner</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section id="books" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Recently Published Books
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Discover some of our latest publications that are captivating
+            readers worldwide.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Book 1 -->
+          <div
+            class="book-card bg-light rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://picsum.photos/400/300?random=6"
+                alt="Book cover: The Silent Forest"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div
+                class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold"
+              >
+                Bestseller
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">The Silent Forest</h3>
+              <p class="text-gray-600 mb-4">
+                A gripping mystery set in the remote wilderness of Alaska.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center">
+                  <span class="text-yellow-400 mr-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </span>
+                  <span class="text-gray-500">(4.8/5)</span>
+                </div>
+                <span class="font-bold text-primary">$24.99</span>
+              </div>
+              <div
+                class="flex items-center justify-between text-sm text-gray-500"
+              >
+                <span>James Wilson</span>
+                <span>Fiction · 320 pages</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 2 -->
+          <div
+            class="book-card bg-light rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://picsum.photos/400/300?random=7"
+                alt="Book cover: The Art of Mindfulness"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div
+                class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-bold"
+              >
+                New Release
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">The Art of Mindfulness</h3>
+              <p class="text-gray-600 mb-4">
+                A practical guide to finding peace in today's busy world.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center">
+                  <span class="text-yellow-400 mr-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </span>
+                  <span class="text-gray-500">(5.0/5)</span>
+                </div>
+                <span class="font-bold text-primary">$19.99</span>
+              </div>
+              <div
+                class="flex items-center justify-between text-sm text-gray-500"
+              >
+                <span>Dr. Lisa Morgan</span>
+                <span>Self-Help · 256 pages</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 3 -->
+          <div
+            class="book-card bg-light rounded-2xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://picsum.photos/400/300?random=8"
+                alt="Book cover: Echoes of Empire"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div
+                class="absolute top-4 left-4 bg-gold text-white px-3 py-1 rounded-full text-sm font-bold"
+              >
+                Award Winner
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Echoes of Empire</h3>
+              <p class="text-gray-600 mb-4">
+                A historical novel exploring the fall of ancient civilizations.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center">
+                  <span class="text-yellow-400 mr-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </span>
+                  <span class="text-gray-500">(5.0/5)</span>
+                </div>
+                <span class="font-bold text-primary">$29.99</span>
+              </div>
+              <div
+                class="flex items-center justify-between text-sm text-gray-500"
+              >
+                <span>Dr. Robert Chen</span>
+                <span>Historical · 480 pages</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <button
+            class="bg-secondary text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105"
+          >
+            View All Books
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publishing Process -->
+    <section id="process" class="py-16 bg-primary text-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Our Publishing Process
+          </h2>
+          <p class="text-white text-opacity-90 max-w-2xl mx-auto">
+            A streamlined process designed to make publishing your book simple
+            and successful.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Step 1 -->
+          <div class="process-step text-center">
+            <div
+              class="step-icon w-20 h-20 mx-auto mb-6 rounded-full bg-white bg-opacity-20 flex items-center justify-center transition-all duration-300"
+            >
+              <div
+                class="w-16 h-16 rounded-full bg-white flex items-center justify-center"
+              >
+                <i class="fas fa-file-alt text-primary text-2xl"></i>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-2xl font-bold text-gold mb-2">Step 1</div>
+              <h3 class="text-xl font-bold mb-3">Manuscript Submission</h3>
+              <p class="text-white text-opacity-80">
+                Submit your manuscript for initial review and consultation.
+              </p>
+            </div>
+            <div class="text-sm text-white text-opacity-60">1-2 Weeks</div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step text-center">
+            <div
+              class="step-icon w-20 h-20 mx-auto mb-6 rounded-full bg-white bg-opacity-20 flex items-center justify-center transition-all duration-300"
+            >
+              <div
+                class="w-16 h-16 rounded-full bg-white flex items-center justify-center"
+              >
+                <i class="fas fa-edit text-primary text-2xl"></i>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-2xl font-bold text-gold mb-2">Step 2</div>
+              <h3 class="text-xl font-bold mb-3">Editing & Development</h3>
+              <p class="text-white text-opacity-80">
+                Professional editing and developmental work on your manuscript.
+              </p>
+            </div>
+            <div class="text-sm text-white text-opacity-60">4-8 Weeks</div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step text-center">
+            <div
+              class="step-icon w-20 h-20 mx-auto mb-6 rounded-full bg-white bg-opacity-20 flex items-center justify-center transition-all duration-300"
+            >
+              <div
+                class="w-16 h-16 rounded-full bg-white flex items-center justify-center"
+              >
+                <i class="fas fa-paint-brush text-primary text-2xl"></i>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-2xl font-bold text-gold mb-2">Step 3</div>
+              <h3 class="text-xl font-bold mb-3">Design & Layout</h3>
+              <p class="text-white text-opacity-80">
+                Custom cover design and interior layout creation.
+              </p>
+            </div>
+            <div class="text-sm text-white text-opacity-60">3-4 Weeks</div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step text-center">
+            <div
+              class="step-icon w-20 h-20 mx-auto mb-6 rounded-full bg-white bg-opacity-20 flex items-center justify-center transition-all duration-300"
+            >
+              <div
+                class="w-16 h-16 rounded-full bg-white flex items-center justify-center"
+              >
+                <i class="fas fa-rocket text-primary text-2xl"></i>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-2xl font-bold text-gold mb-2">Step 4</div>
+              <h3 class="text-xl font-bold mb-3">Launch & Distribution</h3>
+              <p class="text-white text-opacity-80">
+                Book launch, marketing, and global distribution.
+              </p>
+            </div>
+            <div class="text-sm text-white text-opacity-60">Ongoing</div>
+          </div>
+        </div>
+
+        <div class="mt-16 text-center">
+          <div class="bg-white bg-opacity-10 rounded-2xl p-8 max-w-3xl mx-auto">
+            <h3 class="text-2xl font-bold mb-4">Ready to Publish Your Book?</h3>
+            <p class="mb-6 text-white text-opacity-90">
+              Join thousands of successful authors who have published with
+              Inkwell. Get a free publishing consultation today.
+            </p>
+            <button
+              class="bg-white text-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105"
+            >
+              Get Free Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">What Authors Say</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Hear from authors who have published their books with Inkwell
+            Publishing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Testimonial 1 -->
+          <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-quote-left text-primary"></i>
+              </div>
+              <div>
+                <h4 class="font-bold">Michael Thompson</h4>
+                <p class="text-gray-600 text-sm">Author of "Urban Legends"</p>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-6 italic">
+              "The team at Inkwell was incredibly professional and supportive
+              throughout the entire process. They turned my manuscript into a
+              beautiful book that I'm proud to share."
+            </p>
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-quote-left text-primary"></i>
+              </div>
+              <div>
+                <h4 class="font-bold">Jennifer Lee</h4>
+                <p class="text-gray-600 text-sm">Children's Book Author</p>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-6 italic">
+              "As a first-time author, I was nervous about the publishing
+              process. Inkwell guided me every step of the way and made my dream
+              of becoming a published author a reality."
+            </p>
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="bg-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+              >
+                <i class="fas fa-quote-left text-primary"></i>
+              </div>
+              <div>
+                <h4 class="font-bold">David Miller</h4>
+                <p class="text-gray-600 text-sm">Business Book Author</p>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-6 italic">
+              "The marketing and distribution support from Inkwell helped my
+              book reach audiences I never thought possible. Their expertise in
+              the publishing industry is unmatched."
+            </p>
+            <div class="flex text-yellow-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Start Your Publishing Journey
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Contact us today to discuss your book project and get a free
+            publishing consultation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Get in Touch</h3>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Office Address</h4>
+                  <p class="text-gray-600">
+                    123 Publishing Avenue, Bookville, NY 10001
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-phone text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Phone Number</h4>
+                  <p class="text-gray-600">(555) 123-4567</p>
+                  <p class="text-gray-600 text-sm">Mon-Fri, 9AM-6PM EST</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-envelope text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Email Address</h4>
+                  <p class="text-gray-600">submissions@inkwellpublishing.com</p>
+                  <p class="text-gray-600">info@inkwellpublishing.com</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-clock text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Response Time</h4>
+                  <p class="text-gray-600">
+                    We respond to all inquiries within 24-48 hours
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-12">
+              <h4 class="text-xl font-bold mb-4">Submission Guidelines</h4>
+              <ul class="space-y-2 text-gray-600">
+                <li class="flex items-start">
+                  <i class="fas fa-check text-secondary mr-2 mt-1"></i>
+                  <span>Manuscripts should be complete and edited</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-secondary mr-2 mt-1"></i>
+                  <span>Include a brief author bio and synopsis</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-secondary mr-2 mt-1"></i>
+                  <span>Word count: 50,000-100,000 words preferred</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-secondary mr-2 mt-1"></i>
+                  <span>All genres welcome (except hate speech)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <form id="contactForm" class="bg-light p-8 rounded-2xl">
+              <div class="mb-6">
+                <label for="name" class="block text-gray-700 font-medium mb-2"
+                  >Full Name *</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                  placeholder="Your name"
+                />
+              </div>
+              <div class="mb-6">
+                <label for="email" class="block text-gray-700 font-medium mb-2"
+                  >Email Address *</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                  placeholder="your@email.com"
+                />
+              </div>
+              <div class="mb-6">
+                <label for="phone" class="block text-gray-700 font-medium mb-2"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                  placeholder="(555) 123-4567"
+                />
+              </div>
+              <div class="mb-6">
+                <label for="genre" class="block text-gray-700 font-medium mb-2"
+                  >Book Genre *</label
+                >
+                <select
+                  id="genre"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                >
+                  <option value="">Select a genre</option>
+                  <option value="fiction">Fiction</option>
+                  <option value="non-fiction">Non-Fiction</option>
+                  <option value="children">Children's</option>
+                  <option value="poetry">Poetry</option>
+                  <option value="academic">Academic</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label
+                  for="message"
+                  class="block text-gray-700 font-medium mb-2"
+                  >Tell Us About Your Project *</label
+                >
+                <textarea
+                  id="message"
+                  rows="4"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+                  placeholder="Brief description of your book project, word count, timeline, etc."
+                ></textarea>
+              </div>
+              <div class="mb-6">
+                <label class="flex items-center">
+                  <input type="checkbox" required class="mr-2" />
+                  <span class="text-gray-600"
+                    >I agree to the
+                    <a href="#" class="text-secondary hover:underline"
+                      >privacy policy</a
+                    >
+                    and terms</span
+                  >
+                </label>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-secondary text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors duration-300"
+              >
+                Submit for Free Consultation
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center space-x-3 mb-6">
+              <div class="relative">
+                <div
+                  class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center"
+                >
+                  <i class="fas fa-feather-alt text-white text-2xl"></i>
+                </div>
+                <div class="book-spine"></div>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold font-serif">
+                  Inkwell<span class="text-secondary">Publishing</span>
+                </h3>
+                <p class="text-xs text-gray-400">Since 1995</p>
+              </div>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Professional book publishing services that transform manuscripts
+              into masterpieces and authors into published writers.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors duration-300"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors duration-300"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors duration-300"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary transition-colors duration-300"
+              >
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#home"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#authors"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Authors</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#books"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Books</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#process"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Publishing Process</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xl font-bold mb-6">Services</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Editing & Proofreading</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Book Design</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Printing & Production</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Marketing & Distribution</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >Author Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors duration-300"
+                  >E-book Conversion</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
